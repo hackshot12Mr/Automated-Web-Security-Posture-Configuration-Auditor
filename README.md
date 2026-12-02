@@ -19,3 +19,9 @@ web-security-auditor/
 ├── reporter.py        # Console, JSON, and HTML report generators
 ├── requirements.txt   # Python dependencies
 └── README.md
+```
+🚀 Installation
+git clone [https://github.com/YOUR_USERNAME/web-security-auditor.git](https://github.com/YOUR_USERNAME/web-security-auditor.git)
+cd web-security-auditor
+pip install -r requirements.txt
+
