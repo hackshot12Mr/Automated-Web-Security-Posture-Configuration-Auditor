@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Web Security Audit Report - https://www.google.com</title>
+<style>
+    body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 30px; }
+    .container { max-width: 1100px; margin: auto; background: #1e293b; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    h1 { color: #38bdf8; margin-top: 0; }
+    .meta { display: flex; justify-content: space-between; background: #0f172a; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; }
+    .grade { font-size: 28px; font-weight: bold; color: #22c55e; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #94a3b8; }
+    .badge { padding: 4px 10px; border-radius: 6px; color: #fff; font-weight: bold; font-size: 12px; display: inline-block; }
+    small { color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>🛡️ Web Security Posture Audit Report</h1>
+    <div class="meta">
+        <div>
+            <p><strong>Cible :</strong> https://www.google.com</p>
+            <p><strong>Date du scan :</strong> 2026-12-02 11:16:21</p>
+        </div>
+        <div style="text-align:center;">
+            <div>Évaluation de sécurité</div>
+            <div class="grade">F (27/100)</div>
+        </div>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Sévérité</th>
+                <th>Domaine</th>
+                <th>Observations et détails</th>
+                <th>Recommandations</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr>
+            <td><span class="badge" style="background:#4b5563;">Info</span></td>
+            <td>SSL/TLS</td>
+            <td><strong>Certificat SSL valide et activé</strong><br><small>Protocole : TLSv1.3 | Émetteur : Google Trust Services | Valable pour 54 jours.</small></td>
+            <td>Aucune action requise.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#ea580c;">High</span></td>
+            <td>Security Headers</td>
+            <td><strong>En-tête HSTS absent (Strict-Transport-Security)</strong><br><small>Le navigateur n&#x27;est pas forcé à utiliser HTTPS, ce qui facilite les attaques Downgrade.</small></td>
+            <td>Ajoutez l&#x27;en-tête : Strict-Transport-Security: max-age=31536000; includeSubDomains</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#ea580c;">High</span></td>
+            <td>Security Headers</td>
+            <td><strong>En-tête CSP absent (Content-Security-Policy)</strong><br><small>L&#x27;absence de CSP augmente le risque d&#x27;attaques XSS et d&#x27;injection de scripts.</small></td>
+            <td>Configurez une politique Content-Security-Policy limitant les sources autorisées.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#d97706;">Medium</span></td>
+            <td>Security Headers</td>
+            <td><strong>En-tête X-Content-Type-Options absent</strong><br><small>Le navigateur pourrait deviner le type de contenu (MIME Sniffing).</small></td>
+            <td>Ajoutez : X-Content-Type-Options: nosniff</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#2563eb;">Low</span></td>
+            <td>Security Headers</td>
+            <td><strong>En-tête Referrer-Policy absent</strong><br><small>Des liens internes sensibles peuvent être divulgués lors de la navigation vers des sites externes.</small></td>
+            <td>Ajoutez : Referrer-Policy: strict-origin-when-cross-origin</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#2563eb;">Low</span></td>
+            <td>Security Headers</td>
+            <td><strong>En-tête Permissions-Policy absent</strong><br><small>Les autorisations du navigateur (caméra, microphone, localisation) ne sont pas restreintes.</small></td>
+            <td>Ajoutez Permissions-Policy pour restreindre les fonctionnalités non utilisées.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#2563eb;">Low</span></td>
+            <td>Information Disclosure</td>
+            <td><strong>Révélation d&#x27;informations techniques via l&#x27;en-tête (server)</strong><br><small>Valeur exposée : gws</small></td>
+            <td>Masquez ou retirez l&#x27;en-tête server de la configuration du serveur.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#d97706;">Medium</span></td>
+            <td>Cookie Security</td>
+            <td><strong>Cookie &#x27;__Secure-STRP&#x27; sans attribut HttpOnly</strong><br><small>Le cookie est accessible via JavaScript côté client (risque XSS).</small></td>
+            <td>Activez l&#x27;attribut HttpOnly sur &#x27;__Secure-STRP&#x27; pour bloquer l&#x27;accès via document.cookie.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#ea580c;">High</span></td>
+            <td>Cookie Security</td>
+            <td><strong>Cookie &#x27;NID&#x27; sans attribut Secure</strong><br><small>Le cookie &#x27;NID&#x27; peut être envoyé via HTTP non sécurisé.</small></td>
+            <td>Activez l&#x27;attribut Secure sur &#x27;NID&#x27; pour le transmettre uniquement via HTTPS.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#2563eb;">Low</span></td>
+            <td>Cookie Security</td>
+            <td><strong>Cookie &#x27;NID&#x27; sans attribut SameSite</strong><br><small>Le cookie peut être envoyé lors de requêtes cross-site (risque CSRF).</small></td>
+            <td>Définissez SameSite=Lax ou SameSite=Strict sur &#x27;NID&#x27;.</td>
+        </tr>
+        
+        <tr>
+            <td><span class="badge" style="background:#4b5563;">Info</span></td>
+            <td>Recon &amp; Policy</td>
+            <td><strong>Fichier security.txt présent</strong><br><small>La politique de sécurité est disponible à l&#x27;adresse https://www.google.com/.well-known/security.txt</small></td>
+            <td>Aucune action requise.</td>
+        </tr>
+        
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
