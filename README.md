@@ -21,7 +21,7 @@ web-security-auditor/
 └── README.md
 ```
 🚀 Installation
-git clone [https://github.com/YOUR_USERNAME/web-security-auditor.git](https://github.com/YOUR_USERNAME/web-security-auditor.git)
+git clone https://github.com/hackshot12Mr/Automated-Web-Security-Posture-Configuration-Auditor.git
 cd web-security-auditor
 pip install -r requirements.txt
 
