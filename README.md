@@ -25,3 +25,15 @@ git clone https://github.com/hackshot12Mr/Automated-Web-Security-Posture-Configu
 cd web-security-auditor
 pip install -r requirements.txt
 
+💻 Usage
+Run a basic console scan:
+python scanner.py -u [https://example.com](https://example.com)
+
+Export an HTML report:
+python scanner.py -u [https://example.com](https://example.com) -o report.html
+
+Export a JSON report with a custom timeout:
+python scanner.py -u [https://example.com](https://example.com) --timeout 15 -o report.json
+
+⚠️ Legal Disclaimer
+This tool is intended strictly for educational purposes and authorized security assessments. Do not scan targets without explicit permission from the owner.
